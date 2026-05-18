@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Graphing Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="tabs">
+      <button class="tab active" data-tab="calc">📐 Calculator</button>
+      <button class="tab" data-tab="graph">📈 Graph</button>
+      <button class="tab" data-tab="matrix">🔢 Matrix</button>
+      <button class="tab" data-tab="solve">🔍 Solver</button>
+    </nav>
+
+    <main class="content">
+      <section id="calc" class="tab-content active">
+        <div class="display-box">
+          <div class="mode-badge" id="deg-rad">DEG</div>
+          <input type="text" id="calc-input" readonly placeholder="0">
+          <div id="calc-result"></div>
+        </div>
+        <div class="calc-grid">
+          <button class="btn func" data-v="sin(">sin</button>
+          <button class="btn func" data-v="cos(">cos</button>
+          <button class="btn func" data-v="tan(">tan</button>
+          <button class="btn func" data-v="log(">log</button>
+
+          <button class="btn func" data-v="ln(">ln</button>
+          <button class="btn func" data-v="sqrt(">√</button>
+          <button class="btn func" data-v="^">xʸ</button>
+          <button class="btn func" data-v="π">π</button>
+
+          <button class="btn func" data-v="e">e</button>
+          <button class="btn func" data-v="!">!</button>
+          <button class="btn" data-v="(">(</button>
+          <button class="btn" data-v=")">)</button>
+
+          <button class="btn clear" data-v="C">C</button>
+          <button class="btn" data-v="⌫">⌫</button>
+          <button class="btn op" data-v="÷">÷</button>
+          <button class="btn op" data-v="×">×</button>
+
+          <button class="btn" data-v="7">7</button>
+          <button class="btn" data-v="8">8</button>
+          <button class="btn" data-v="9">9</button>
+          <button class="btn op" data-v="-">-</button>
+
+          <button class="btn" data-v="4">4</button>
+          <button class="btn" data-v="5">5</button>
+          <button class="btn" data-v="6">6</button>
+          <button class="btn op" data-v="+">+</button>
+
+          <button class="btn" data-v="1">1</button>
+          <button class="btn" data-v="2">2</button>
+          <button class="btn" data-v="3">3</button>
+          <button class="btn equal" data-v="=">=</button>
+
+          <button class="btn" data-v=".">.</button>
+          <button class="btn zero" data-v="0">0</button>
+          <button class="btn func" data-v="abs(">|x|</button>
+          <button class="btn func" data-v="mod(">mod</button>
+        </div>
+      </section>
+
+      <section id="graph" class="tab-content">
+        <div class="graph-wrap"><canvas id="graph-canvas"></canvas></div>
+        <div class="graph-controls">
+          <input type="text" id="f1" placeholder="y = f(x) e.g. x^2, sin(x)" value="x^2">
+          <input type="text" id="f2" placeholder="y = g(x) (optional)">
+        </div>
+        <div class="graph-actions">
+          <button id="plot-btn">📊 Plot</button>
+          <button id="zoom-in-btn">➕ Zoom In</button>
+          <button id="zoom-out-btn">➖ Zoom Out</button>
+          <button id="reset-view-btn">🔄 Reset</button>
+          <button id="clear-funcs-btn">🗑️ Clear</button>
+        </div>
+        <div class="hint">📱 Use buttons or drag to pan | Scroll to zoom | Type `x` as variable</div>
+      </section>
+
+      <section id="matrix" class="tab-content">
+        <div class="matrix-layout">
+          <div class="mat-panel">
+            <div class="mat-header"><strong>Matrix A</strong> <select id="dimA"><option>2</option><option selected>3</option><option>4</option></select></div>
+            <div id="gridA" class="mat-grid"></div>
+          </div>
+          <div class="mat-panel">
+            <div class="mat-header"><strong>Matrix B</strong> <select id="dimB"><option>2</option><option selected>3</option><option>4</option></select></div>
+            <div id="gridB" class="mat-grid"></div>
+          </div>
+        </div>
+        <div class="mat-ops">
+          <button id="mat-add">A + B</button>
+          <button id="mat-mul">A × B</button>
+          <button id="mat-det">det(A)</button>
+          <button id="mat-inv">inv(A)</button>
+          <button id="mat-trans">Aᵀ</button>
+        </div>
+        <div id="mat-out">Results will appear here</div>
+      </section>
+
+      <section id="solve" class="tab-content">
+        <div class="solve-box">
+          <h3>🔍 Numerical Equation Solver</h3>
+          <p class="subtext">Finds roots for f(x)=0 or intersections f(x)=g(x)</p>
+          <div class="solve-grid">
+            <input type="text" id="eq1" placeholder="f(x) e.g. x^3-2*x-5">
+            <input type="text" id="eq2" placeholder="g(x) (optional)">
+            <input type="number" id="xmin" placeholder="Min x" value="-10">
+            <input type="number" id="xmax" placeholder="Max x" value="10">
+            <input type="number" id="step" placeholder="Scan step" value="0.5">
+          </div>
+          <button id="solve-btn" class="btn-action">🔍 Find Roots</button>
+          <div id="solve-out">Ready to solve...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
