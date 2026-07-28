@@ -1,4 +1,3 @@
-# scientific-calculator1
 # Unified Scientific Calculator, Graphing Engine, and Numerical Solver
 
 An interactive, browser-based mathematical toolset built to parse algebraic expressions, render graphical coordinate plots, execute matrix operations, and solve equations numerically.
